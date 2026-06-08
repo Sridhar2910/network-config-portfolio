@@ -1,0 +1,31 @@
+!
+hostname nyc-core-01
+!
+username <admin-user> privilege 15 secret <redacted>
+!
+interface GigabitEthernet0/0
+ description Uplink to WAN
+ ip address <site-a-public-ip> 255.255.255.252
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description Internal transit
+ ip address 192.0.2.1 255.255.255.252
+ no shutdown
+!
+router ospf 10
+ router-id 192.0.2.10
+ network 192.0.2.0 0.0.0.3 area 0
+!
+router bgp 65001
+ bgp log-neighbor-changes
+ neighbor <bgp-peer-ip> remote-as 65010
+!
+snmp-server community <redacted> RO
+logging host 198.51.100.10
+!
+line vty 0 4
+ transport input ssh
+ login local
+!
+end

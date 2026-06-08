@@ -1,0 +1,41 @@
+system {
+    host-name lon-edge-01;
+    root-authentication {
+        encrypted-password "<redacted>";
+    }
+    services {
+        ssh;
+    }
+}
+interfaces {
+    ge-0/0/0 {
+        description "Uplink to ISP";
+        unit 0 {
+            family inet {
+                address <site-a-public-ip>/30;
+            }
+        }
+    }
+    ge-0/0/1 {
+        description "Internal transit";
+        unit 0 {
+            family inet {
+                address 192.0.2.21/30;
+            }
+        }
+    }
+}
+protocols {
+    ospf {
+        area 0.0.0.0 {
+            interface ge-0/0/1.0;
+        }
+    }
+    bgp {
+        group external {
+            type external;
+            peer-as 65010;
+            neighbor <bgp-peer-ip>;
+        }
+    }
+}

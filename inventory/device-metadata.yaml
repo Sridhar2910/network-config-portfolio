@@ -1,0 +1,28 @@
+devices:
+  - name: nyc-core-01
+    vendor: cisco
+    platform: ios-xe
+    site: site-a
+    role: core
+    environment: lab
+    management_ip: 192.0.2.10
+    config_path: configs/cisco-ios/site-a/nyc-core-01/running-config.txt
+    notes_path: configs/cisco-ios/site-a/nyc-core-01/notes.md
+  - name: nyc-core-02
+    vendor: cisco
+    platform: ios-xe
+    site: site-a
+    role: core
+    environment: lab
+    management_ip: 192.0.2.11
+    config_path: configs/cisco-ios/site-a/nyc-core-02/running-config.txt
+    notes_path: configs/cisco-ios/site-a/nyc-core-02/notes.md
+  - name: lon-edge-01
+    vendor: juniper
+    platform: junos
+    site: site-a
+    role: edge
+    environment: lab
+    management_ip: 192.0.2.20
+    config_path: configs/juniper-junos/site-a/lon-edge-01/running-config.txt
+    notes_path: configs/juniper-junos/site-a/lon-edge-01/notes.md

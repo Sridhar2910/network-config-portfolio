@@ -1,0 +1,4 @@
+device_name,vendor,platform,site,role,environment,management_ip,status,last_reviewed
+nyc-core-01,cisco,ios-xe,site-a,core,lab,192.0.2.10,active,2026-06-08
+nyc-core-02,cisco,ios-xe,site-a,core,lab,192.0.2.11,active,2026-06-08
+lon-edge-01,juniper,junos,site-a,edge,lab,192.0.2.20,active,2026-06-08

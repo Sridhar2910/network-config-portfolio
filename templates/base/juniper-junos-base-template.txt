@@ -1,0 +1,9 @@
+system {
+    host-name <device-name>;
+    root-authentication {
+        encrypted-password "<redacted>";
+    }
+    services {
+        ssh;
+    }
+}

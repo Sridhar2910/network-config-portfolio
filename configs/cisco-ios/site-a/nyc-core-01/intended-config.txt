@@ -1,0 +1,23 @@
+!
+hostname nyc-core-01
+!
+interface GigabitEthernet0/0
+ description Uplink to WAN
+ ip address <site-a-public-ip> 255.255.255.252
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description Internal transit to nyc-core-02
+ ip address 192.0.2.1 255.255.255.252
+ no shutdown
+!
+router ospf 10
+ router-id 192.0.2.10
+ network 192.0.2.0 0.0.0.3 area 0
+ passive-interface default
+ no passive-interface GigabitEthernet0/1
+!
+router bgp 65001
+ neighbor <bgp-peer-ip> remote-as 65010
+!
+end

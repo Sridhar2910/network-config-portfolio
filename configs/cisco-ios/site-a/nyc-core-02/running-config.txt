@@ -1,0 +1,27 @@
+!
+hostname nyc-core-02
+!
+username <admin-user> privilege 15 secret <redacted>
+!
+interface GigabitEthernet0/0
+ description Transit to nyc-core-01
+ ip address 192.0.2.2 255.255.255.252
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description User VLAN gateway
+ ip address 198.51.100.1 255.255.255.0
+ no shutdown
+!
+router ospf 10
+ router-id 192.0.2.11
+ network 192.0.2.0 0.0.0.3 area 0
+ network 198.51.100.0 0.0.0.255 area 0
+!
+standby 1 ip 198.51.100.254
+!
+line vty 0 4
+ transport input ssh
+ login local
+!
+end
